@@ -39,6 +39,7 @@ public class Headlamp : MonoBehaviour
     private Coroutine flickerRoutine;
 
     public float Battery => battery;
+    public bool IsOn => lamp != null && lamp.enabled;
     public bool IsSwapping { get; private set; }
 
     public void SwapBattery()

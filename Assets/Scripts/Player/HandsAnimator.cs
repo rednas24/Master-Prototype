@@ -1,6 +1,7 @@
 using UnityEngine;
 
 //decides what animation to play at what time
+//NOT IN USE ANYMORE
 [RequireComponent(typeof(Animator))]
 public class HandsAnimator : MonoBehaviour
 {
