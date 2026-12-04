@@ -12,6 +12,7 @@ public class BatteryInventory : MonoBehaviour
     private Headlamp headlamp;
 
     public bool IsFull => batteries >= maxBatteries;
+    public int Count => batteries;
 
     private void Awake()
     {

@@ -11,4 +11,6 @@ public class KeyInventory : MonoBehaviour
     public bool Has(string keyId) => keys.Contains(keyId);
 
     public void Remove(string keyId) => keys.Remove(keyId);
+    
+    public IReadOnlyCollection<string> Keys => keys;
 }

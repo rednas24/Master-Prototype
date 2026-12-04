@@ -49,4 +49,10 @@ public class PlayerInteractor : MonoBehaviour
         string prompt = target.GetPrompt(gameObject);
         promptText.text = target.CanInteract(gameObject) ? $"[E] {prompt}" : prompt;
     }
+
+    private void OnDisable()
+    {
+        if (promptText != null)
+            promptText.text = "";
+    }
 }
