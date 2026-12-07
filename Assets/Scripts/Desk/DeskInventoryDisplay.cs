@@ -18,9 +18,15 @@ public class DeskInventoryDisplay : MonoBehaviour
     [SerializeField] private Vector3 spacing = new Vector3(0.06f, 0f, 0f);
     [SerializeField] private TMP_Text infoText;
 
+    [Header("Photos")]
+    [SerializeField] private Transform photoSpot;
+    [SerializeField] private Vector3 photoSpacing = new Vector3(0.15f, 0f, 0f);
+
     private readonly List<GameObject> models = new List<GameObject>();
     private Camera cam;
     private DeskItem hovered;
+    private ItemInspector inspector;
+    public bool IsInspecting => inspector != null && inspector.IsInspecting;
 
     private void Awake()
     {
@@ -30,6 +36,7 @@ public class DeskInventoryDisplay : MonoBehaviour
     public void Show(GameObject player, Camera playerCamera)
     {
         cam = playerCamera;
+        inspector = player.GetComponent<ItemInspector>();
 
         BatteryInventory batteries = player.GetComponent<BatteryInventory>();
         if (batteries != null)
@@ -43,6 +50,10 @@ public class DeskInventoryDisplay : MonoBehaviour
             foreach (string keyId in keys.Keys)
                 Spawn(keyModel, keySpot, index++, keyId);
         }
+        PhotoInventory photos = player.GetComponent<PhotoInventory>();
+        if (photos != null && photoSpot != null)
+            for (int i = 0; i < photos.Photos.Count; i++)
+                Spawn(photos.Photos[i].gameObject, photoSpot, i, photos.Photos[i].Title, true);
 
         enabled = true;
     }
@@ -59,19 +70,32 @@ public class DeskInventoryDisplay : MonoBehaviour
         enabled = false;
     }
 
-    private void Spawn(GameObject prefab, Transform spot, int index, string label)
+    private void Spawn(GameObject prefab, Transform spot, int index, string label, bool canInspect = false)
     {
-        Vector3 position = spot.position + spot.rotation * (spacing * index);
+        Vector3 step = canInspect ? photoSpacing : spacing;
+        Vector3 position = spot.position + spot.rotation * (step * index);
         GameObject model = Instantiate(prefab, position, spot.rotation);
-        model.AddComponent<DeskItem>().Setup(label);
+        model.SetActive(true);
+        model.AddComponent<DeskItem>().Setup(label, canInspect);
         models.Add(model);
     }
 
     private void Update()
     {
+        if (IsInspecting)
+            return;
+
         Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
         Physics.Raycast(ray, out RaycastHit hit, 10f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
         DeskItem item = hit.collider != null ? hit.collider.GetComponentInParent<DeskItem>() : null;
+
+        if (item != null && item.CanInspect && inspector != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            item.SetHighlighted(false);
+            hovered = null;
+            inspector.Inspect(item.transform, true);
+            return;
+        }
 
         if (item == hovered)
             return;

@@ -4,6 +4,7 @@ using UnityEngine;
 public class DeskItem : MonoBehaviour
 {
     public string Label { get; private set; }
+    public bool CanInspect { get; private set; }
 
     private Vector3 normalScale;
 
@@ -16,5 +17,12 @@ public class DeskItem : MonoBehaviour
     public void SetHighlighted(bool on)
     {
         transform.localScale = on ? normalScale * 1.15f : normalScale;
+    }
+ 
+    public void Setup(string label, bool canInspect = false)
+    {
+        Label = label;
+        CanInspect = canInspect;
+        normalScale = transform.localScale;
     }
 }

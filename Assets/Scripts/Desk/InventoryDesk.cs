@@ -46,7 +46,7 @@ public class InventoryDesk : MonoBehaviour, Interactable
 
     private void Update()
     {
-        if (!inUse || moving)
+        if (!inUse || moving || display.IsInspecting)
             return;
 
         if (interactAction.WasPressedThisFrame() || Keyboard.current.escapeKey.wasPressedThisFrame)
