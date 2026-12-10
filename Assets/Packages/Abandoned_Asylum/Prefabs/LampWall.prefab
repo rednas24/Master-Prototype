@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 4169381401097778}
   - component: {fileID: 108193847085089844}
   - component: {fileID: 6728584616139238504}
+  - component: {fileID: 604223447463051487}
   m_Layer: 0
   m_Name: Point light (37)
   m_TagString: Untagged
@@ -118,7 +119,7 @@ Transform:
   m_GameObject: {fileID: 1776119552327822}
   serializedVersion: 2
   m_LocalRotation: {x: 0.00000003774895, y: -0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0010567046, y: 0.1358122, z: -0.12590528}
+  m_LocalPosition: {x: -0.0010567046, y: 0.1358122, z: -0.35}
   m_LocalScale: {x: 0.5312406, y: 0.5312406, z: 0.5312406}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -147,7 +148,7 @@ Light:
     m_Strength: 1
     m_Bias: 0.06
     m_NormalBias: 0.4
-    m_NearPlane: 0.34
+    m_NearPlane: 0.1
     m_CullingMatrixOverride:
       e00: 1
       e01: 0
@@ -202,7 +203,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
   m_UsePipelineSettings: 1
-  m_AdditionalLightsShadowResolutionTier: 2
+  m_AdditionalLightsShadowResolutionTier: 1
   m_CustomShadowLayers: 0
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
@@ -218,3 +219,23 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &604223447463051487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1776119552327822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 512cd1caa44b639468b11c36dfb3ddba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelLight
+  litRange: 0.7
+  blocksLight:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  hallucinationColor: {r: 0.6, g: 0.02, b: 0.02, a: 1}
+  keepBrightness: 1
+  maxIntensityBoost: 4
+  bulb: {fileID: 23659155223967736}
