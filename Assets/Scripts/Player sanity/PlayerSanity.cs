@@ -60,9 +60,18 @@ public class PlayerSanity : MonoBehaviour
 
     private float DrainPerSecond()
     {
-        if (InLight())
-            return recoverInLightSeconds > 0f ? -1f / recoverInLightSeconds : 0f;
+        float drain = DarkDrainPerSecond();
+        if (!InLight())
+        return drain;
 
+        float recover = recoverInLightSeconds > 0f ? -1f / recoverInLightSeconds : 0f;
+
+        float red = Strength(HallucinationType.RedLights);
+        return Mathf.Lerp(recover, drain, red);
+    }
+
+    private float DarkDrainPerSecond()
+    {
         if (headlamp == null || !headlamp.IsOn)
             return 1f / darkSeconds;
 
