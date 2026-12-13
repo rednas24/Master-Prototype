@@ -1,7 +1,8 @@
+using System.Collections;
 using DoorScript;
 using UnityEngine;
 
-// makes sure the door is locked
+// Door is locked and needs to be unlocked with a key
 [RequireComponent(typeof(Door))]
 public class LockedDoor : MonoBehaviour, Interactable
 {
@@ -10,7 +11,12 @@ public class LockedDoor : MonoBehaviour, Interactable
     [SerializeField] private bool consumeKey = true;
     [SerializeField] private AudioClip unlockSound;
 
+    [Header("Unlocking")]
+    [SerializeField] private float pauseAfterSound = 0.2f;
+    [SerializeField] private bool openAfterUnlock = true;
+
     private Door door;
+    private bool unlocking;
 
     private void Awake()
     {
@@ -19,6 +25,9 @@ public class LockedDoor : MonoBehaviour, Interactable
 
     public string GetPrompt(GameObject player)
     {
+        if (unlocking)
+            return "Unlocking...";
+
         if (!locked)
             return door.open ? "Close door" : "Open door";
 
@@ -27,26 +36,58 @@ public class LockedDoor : MonoBehaviour, Interactable
 
     public bool CanInteract(GameObject player)
     {
+        if (unlocking)
+            return false;
+
         return !locked || HasKey(player);
     }
 
     public void Interact(GameObject player)
     {
-        if (locked)
-            Unlock(player);
+        if (unlocking)
+            return;
 
-        door.OpenDoor(); //script already included in package
+        if (locked)
+        {
+            StartCoroutine(Unlock(player));
+            return;
+        }
+
+        door.OpenDoor(); //allready existed from package
     }
 
-    private void Unlock(GameObject player)
+    public void CloseAndLock()
     {
-        locked = false;
+        StopAllCoroutines();
+
+        unlocking = false;
+        locked = true;
+
+        if (door.open)
+            door.OpenDoor();
+    }
+
+    private IEnumerator Unlock(GameObject player)
+    {
+        unlocking = true;
 
         if (consumeKey)
             player.GetComponent<KeyInventory>().Remove(keyId);
 
+        float wait = pauseAfterSound;
         if (unlockSound != null)
+        {
             AudioSource.PlayClipAtPoint(unlockSound, transform.position);
+            wait += unlockSound.length;
+        }
+
+        yield return new WaitForSeconds(wait);
+
+        locked = false;
+        unlocking = false;
+
+        if (openAfterUnlock)
+            door.OpenDoor();
     }
 
     private bool HasKey(GameObject player)
@@ -54,4 +95,5 @@ public class LockedDoor : MonoBehaviour, Interactable
         KeyInventory keys = player.GetComponent<KeyInventory>();
         return keys != null && keys.Has(keyId);
     }
+    
 }
